@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-image: url(../backimg2.webp);
+            background-repeat: no-repeat;
+            background-size: 100% 300%;
+        }
+        .title{
+            text-align: center;
+            background-image: url(../backimg.jpg);
+        }
+        h1{
+            font-size:100px ;
+        }
+        .box{
+            height: 40px;
+            width: 500px;
+            font-size: 15px;
+        }
+        
+        button{
+            width: 100px;
+            height: 46px;
+        }
+
+        .space {
+            margin-left: 60px;
+            cursor: default;
+            font-size:50px ;
+        }
+
+        .space1 {
+            /* margin-left: 20px; */
+        }
+
+        .space2 {
+            
+            font-size:50px ;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="title">
+    <h1>ToDo List Task</h1>
+    <input class="box" id="input" type="text">
+    <button id="btn">ADD</button>
+    <ul type="none" id="tasklist"></ul>
+    </div>
+    <script>
+        const input = document.getElementById("input");
+        const btn = document.getElementById("btn");
+        const tasklist = document.getElementById("tasklist");
+
+        btn.addEventListener("click", function () {
+            const task = input.value.trim();
+            if (task === "") {
+                alert("pleast enter a task!")
+                return;
+            }
+            const li = document.createElement("li");
+            // Checkbox
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "space1"
+            // Content
+            const tasktext = document.createElement("span");
+            tasktext.textContent = task;
+            tasktext.className = "space2"
+            // Clear
+            const del = document.createElement("span");
+            del.textContent = "x";
+            del.className = "space";
+            del.addEventListener("click", function () {
+                setTimeout(() => {
+                    li.remove();
+                }, 300);
+            })
+
+            li.appendChild(checkbox);
+            li.appendChild(tasktext);
+            li.appendChild(del);
+
+            tasklist.appendChild(li);
+            input.value = "";
+        })
+    </script>
+</body>
+
+</html>
